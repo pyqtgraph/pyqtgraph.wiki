@@ -10,7 +10,10 @@ ViewBox overhaul [v0.9.8]
 * Deferred auto-range
 * Make mouse behavior more customizable. Something like: 
   `viewBox.setMouseAction(button='left', event='drag', action='pan', modifiers=[])`
-
+* ViewBox should have better automatic handling of item bounds changes
+    - could override GraphicsItem.prepareGeometryChange, but this leads to loops
+* Auto-range should ignore items being dragged
+* Auto-range should optionally result in major ticks placed at min/max
 
 LegendItem
 ----------
@@ -35,7 +38,11 @@ Documentation Updates
 * Better documentation on handling mouse input
 
 
+PlotData class
+--------------
 
+For better management of plot data across multiple graphics items.
+(see PlotData.py)
 Long-term goals
 ===============
 
