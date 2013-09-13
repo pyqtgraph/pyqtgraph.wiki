@@ -9,6 +9,12 @@ ViewBox overhaul [v0.9.8]
 * Fix combination of locked aspect, linked views, and resizing
 * Deferred auto-range
 
+LegendItem
+----------
+
+* Easier to add/remove/hide/otherwise-manage items in the legend
+* Better automatic sizing
+
 
 ColorMap
 --------
@@ -33,6 +39,12 @@ Support the ability to define, display, and export complete figures using physic
 * Need to remove most references to device coordinate system, define a document coordinate system
 
 
+Library of compiled modules
+---------------------------
+
+Numpy does a fantastic job, but there are still a few places in the code that could benefit from acceleration with compiled modules. Currently we use weave for this, but it has a number of issues that make it unsatisfactory (no py3 support, buggy, overly complex, requires compiler). Compiled modules will be written in C with only standard-library dependencies, and will be accessed via ctypes wrappers. Will try to provide pre-compiled modules for most of the common platforms, option to compile automatically anywhere else. A pure-python fallback must always be available.
+
+
 GraphicsItem stylesheets
 ------------------------
 
@@ -42,10 +54,13 @@ Better handling of common style options across all graphicsitems.
 GPU Accelerated plotting
 ------------------------
 
-Current plan is to embed vispy once it is ready! Many possible ways to move forward on this:
+QGraphicsView has taken us a long way, but Qt seems to have stalled out on optimizing for GPU. May need to move to pure OpenGL to achieve better performance (but this would mean reinventing a LOT of stuff provided by GraphicsView). Current plan is to embed vispy once it is ready! 
 
-* Make GraphicsItems drawable in opengl viewport.
-* Use QGraphicsView+QGLWidget with custom GL drawing for graphicsitems.
+Particular interest in improved scatter plot performance (requested 2x)
+
+Many possible ways to move forward on this:
+
+* Use QGraphicsView+QGLWidget with custom GL drawing for graphicsitems. This is easiest, but possibly invokes buggy Qt code.
+* Make GraphicsItems drawable in opengl viewport. Harder, but may let us keep most of the GraphicsView features while optimizing the important pieces.
 * Switch to vispy entirely and phase out QGraphicsView code over a decade or so.
-
 
