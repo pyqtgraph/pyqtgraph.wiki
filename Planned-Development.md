@@ -8,6 +8,9 @@ ViewBox overhaul [v0.9.8]
 
 * Fix combination of locked aspect, linked views, and resizing
 * Deferred auto-range
+* Make mouse behavior more customizable. Something like: 
+  `viewBox.setMouseAction(button='left', event='drag', action='pan', modifiers=[])`
+
 
 LegendItem
 ----------
@@ -29,6 +32,21 @@ ColorMap
 
 Long-term goals
 ===============
+
+
+Unit Tests
+----------
+
+Presently, the entire library of examples is invoked as the only testing procedure. A set of unit tests would greatly improve stability and reliability, especially to ensure no regressions in performance or core features. This is also needed to provide better coverage of less-common platforms.
+
+* tests for Linux / Windows / OSX
+* test with and without scipy.weave
+* test with and without scipy
+* test with PyQt and PySide
+* python 2.6, 2.7, 3
+* PyQt 4.8, 4.9
+* test frozen with py2exe and py2app
+* 32/64-bit
 
 
 Document Coordinate Systems
