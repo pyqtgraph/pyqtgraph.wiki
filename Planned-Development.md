@@ -27,6 +27,12 @@ ColorMap
 * Integrate more fully with GradientEditor
 
 
+Documentation Updates
+---------------------
+
+* Better coverage and examples of multiprocess module
+* Primer on building custom GraphicsItems, Widgets (use of keyPressEvent, mouse events, update)
+* Better documentation on handling mouse input
 
 
 
