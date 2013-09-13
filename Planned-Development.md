@@ -3,8 +3,8 @@ List of new features and reorganization planned for the future, near or far.
 Near-term goals
 ===============
 
-ViewBox overhaul
-----------------
+ViewBox overhaul [v0.9.8]
+-------------------------
 
 * Fix combination of locked aspect, linked views, and resizing
 * Deferred auto-range
