@@ -1,1 +1,1 @@
-Welcome to the pyqtgraph wiki!
+[Planned Development](wiki/Planned-Development) - Features and reorganization planned for the future
