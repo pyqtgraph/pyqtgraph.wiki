@@ -3,11 +3,20 @@ List of new features and reorganization planned for the future, near or far.
 Near-term goals
 ===============
 
-ViewBox overhaul [v0.9.8]
--------------------------
+Features for 0.9.9
+------------------
 
-* Fix combination of locked aspect, linked views, and resizing
-* Deferred auto-range
+* ScatterPlotItem performance improvements 
+* ImageItem performance improvements
+* ImageItem automatic downsampling and clipping to allow display of very-large images
+* Date/Time axis item
+* Make all scipy dependencies optional
+* Stop using dynamic import system; static imports for most of the package and a plugin system for flowcharts
+
+
+ViewBox changes
+---------------
+
 * Make mouse behavior more customizable. Something like: 
   `viewBox.setMouseAction(button='left', event='drag', action='pan', modifiers=[])`
 * ViewBox should have better automatic handling of item bounds changes
@@ -43,6 +52,8 @@ PlotData class
 
 For better management of plot data across multiple graphics items.
 (see PlotData.py)
+
+
 Long-term goals
 ===============
 
