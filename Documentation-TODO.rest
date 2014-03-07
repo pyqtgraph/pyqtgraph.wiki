@@ -1,3 +1,4 @@
+==================================
 Documentation TODO list
 ==================================
 
@@ -29,16 +30,16 @@ Sphinx Tools and plugins
 ----------------------------
 full-toc
 bar, maths
-
 > need to document for devs how to use there..
 
 
-
-
-
+=====================================
 problems...
 =====================================
-## autodoc namespace 
+
+autodoc namespace 
+-----------------------------
+
 sphinx loads files when it gen docs.. (autodoc)
 so this has problems with for example importing everywthing into root space..
 eg
@@ -52,4 +53,4 @@ This causes problem with autodoc, as both can be documented, but the source for 
 
 So we need to decide how to tackle that issue.. 
 
-## 
+-----------------------------
