@@ -3,15 +3,18 @@ Documentation TODO list
 
 This page is encoded in rst, same as the docs ie not markdown for now (although we can support markdown)
 
-# TODO
-- create a page in the manual as a devs guide to documentation, explain plugins etc
+TODO
+-------------
+- create a page in the manual as a devs guide to documentation, explain plugins, links to externals etc
+- create qt plugins
 
 
-
-## Pete's ideas and suggestions
+Pete's ideas and suggestions
+=================================================
 Getting the documentation correct, and practical is a fine art. Its a cross between the actual documentation from the classes and code vs he guides, directions, for users at every level, from mundane and essential to expert level tips in one liners.
 
-### Sphinx
+Sphinx
+---------------------
 This project uses, like many other Sphinx to generate the documentation. 
 
 Sphinx has two parts, the plain.rst docs and the autodoc. autodoc both loads the python class for introspectiona and also parses before assembling then writing out.
@@ -22,8 +25,8 @@ In Our case this is completely off topic, as the virtual machines for compilatio
 
 This does have it advantages, in that stuff can be done in a different way.
 
-## Sphinx Tools and plugins
-
+Sphinx Tools and plugins
+----------------------------
 full-toc
 bar, maths
 
@@ -33,8 +36,8 @@ bar, maths
 
 
 
-# problems...
-
+problems...
+=====================================
 ## autodoc namespace 
 sphinx loads files when it gen docs.. (autodoc)
 so this has problems with for example importing everywthing into root space..
