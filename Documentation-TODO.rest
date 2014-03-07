@@ -1,22 +1,27 @@
-==================================
-Documentation TODO list
-==================================
+# Documentation stuff
 
-This page is encoded in rst, same as the docs ie not markdown for now (although we can support markdown)
+Pete's ideas and suggestions and working exaample at http://pyqtgraph.daffodil.uk.com/
 
-TODO
--------------
+This page is encoded in markdown, not rst unlike the docs. Sphinx can support markdown also, and a few other things.
+
+So what we need to get at is a good way to both embrace developers to create and write docs, using whatever tools necessary
+
+### TODO summary
+
 - create a page in the manual as a devs guide to documentation, explain plugins, links to externals etc
-- create qt plugins
+- create qt plugins linker need both 5/4
+- create install and setup quide
+- make the whole process automated.. eg a cron / jenkins
 
+# The Brief
 
-Pete's ideas and suggestions
-=================================================
 Getting the documentation correct, and practical is a fine art. Its a cross between the actual documentation from the classes and code vs he guides, directions, for users at every level, from mundane and essential to expert level tips in one liners.
 
-Sphinx
----------------------
-This project uses, like many other Sphinx to generate the documentation. 
+## Sphinx
+This project uses, like many other Sphinx to generate the documentation. Instead of alternatives like doxygen and a whole other kettle of fish..
+
+sphinx can eat, rst, md etc and is a a pain sometimes.. I always look at sphinx as a good but stubborm mature temp secretary.. relives teh stress of wtf's !
+
 
 Sphinx has two parts, the plain.rst docs and the autodoc. autodoc both loads the python class for introspectiona and also parses before assembling then writing out.
 
