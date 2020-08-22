@@ -1,61 +1,44 @@
-# Documentation stuff
+Examples
+========
 
-Pete's ideas and suggestions and working exaample at http://pyqtgraph.daffodil.uk.com/
+The examples (and the application that can demo them) provide wide coverage of pyqtgraph's features, but they're limited in usefulness in a couple key ways:
 
-This page is encoded in markdown, not rst unlike the docs. Sphinx can support markdown also, and a few other things.
+1. They lack explanatory comments and in some places the code is somewhat unclear/cluttered.
+2. The repository has to be cloned or downloaded locally to run the examples and even see what they do.
+3. There are so many examples, it can be hard to tell what features are used in each one (as well as what examples to look at for usage of certain features).
+4. Related to 3, there are even more examples that would probably be cool to add, but it's unclear how to do this in a scalable way. Some thought needs to be put into organizing the examples somehow (see also `#1034 <https://github.com/pyqtgraph/pyqtgraph/issues/1034>`_).
 
-So what we need to get at is a good way to both embrace developers to create and write docs, using whatever tools necessary
+Proposal
+--------
 
-### TODO summary
+It could be hugely beneficial to render screenshots of the examples in the documentation. `sphinx-gallery <https://sphinx-gallery.github.io/stable/index.html>`_ integration (or something similar) in the docs would be amazing. The idea is you have a screenshot showing what the example produces and the code rendered with inline comments, almost like a tutorial. The text of the examples is then searchable so users can discover examples that use classes/features they're interested in.
 
-- create a page in the manual as a devs guide to documentation, explain plugins, links to externals etc
-- create qt plugins linker need both 5/4
-- create install and setup quide
-- make the whole process automated.. eg a cron / jenkins
-
-# The Brief
-
-Getting the documentation correct, and practical is a fine art. Its a cross between the actual documentation from the classes and code vs he guides, directions, for users at every level, from mundane and essential to expert level tips in one liners.
-
-## Sphinx
-This project uses, like many other Sphinx to generate the documentation. Instead of alternatives like doxygen and a whole other kettle of fish..
-
-sphinx can eat, rst, md etc and is a a pain sometimes.. I always look at sphinx as a good but stubborm mature temp secretary.. relives teh stress of wtf's !
+It shouldn't be too much work to get something like this working with sphinx-gallery. The main issue is probably dealing with the Qt event loop.
 
 
-Sphinx has two parts, the plain.rst docs and the autodoc. autodoc both loads the python class for introspectiona and also parses before assembling then writing out.
+Docstrings
+==========
 
-It's a case of creating the conf.py, installing plugins, tweaking theme and off it goes anywhere.. eg on ReadTheDocs or pypy with make html 
+The docstrings are currently pure RST, which can be particularly painful to edit when it comes to tables of arguments to functions/methods. It would probably help significantly with getting contributors working on docs if the docstrings were `NumPy style <https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard>`_. This can be done incrementally by adding the `sphinx napoleon extension <https://www.sphinx-doc.org/en/master/usage/extensions/napoleon.html>`_ and updating them over time.
 
-In Our case this is completely off topic, as the virtual machines for compilation do not have PyQt installed as its headless. This means all documentation needs to be compiled on a workstation with stuff isntalled to actually compile.
+The docs should also be added to CI so we can see when there's a failure before merging. Currently, readthedocs is used for rendering docs, but it doesn't build them for PRs automatically. This is being worked on in `#1328 <https://github.com/pyqtgraph/pyqtgraph/pull/1328>`_. This should also help with contributor involvement in maintaining the docs as well by enforcing all-green before merge.
 
-This does have it advantages, in that stuff can be done in a different way.
-
-Sphinx Tools and plugins
-----------------------------
-full-toc
-bar, maths
-> need to document for devs how to use there..
+Instructions for building the documentation should also be added, maybe just to the README.
 
 
-=====================================
-problems...
-=====================================
+API Documentation
+=================
 
-autodoc namespace 
------------------------------
+Doc coverage is decent, but there are quite a few classes and functions with docstrings but no representation in the rendered docs. It's currently unclear where to put certain things and the API reference could use a bit of organization/cleanup.
 
-sphinx loads files when it gen docs.. (autodoc)
-so this has problems with for example importing everywthing into root space..
-eg
-from .widgets.PathButton import * 
-means that its
-b = pg.PathButton()
-vs
-b = pg.widgets.PathButton.PathButton()
+The API reference and/or prose docs explaining the API could use some work. There are so many classes that a good, thought-out breakdown of the "types" of items and whatnot would be immensely helpful in understanding what does what. Clarity when it comes to descriptions of the upper level parent classes would probably help quite a bit here as well.
 
-This causes problem with autodoc, as both can be documented, but the source for the root cannt be linked to as sphinx cannot map to the file (silly init)
+Also, as noted by `#1237 <https://github.com/pyqtgraph/pyqtgraph/issues/1237>`_, it's unclear how to clearly document what parent class methods may be used and expected to do the right thing. When it comes to, say, a certain graphics item like ``TextItem``, the class hierarchy is quite deep (plus mixins!) and there are literally hundreds of methods available. We can't take on responsibility for documenting it all, but pointing out how all ``GraphicsObject`` or ``GraphicsItem`` objects are expected to behave and how they work would be a start.
 
-So we need to decide how to tackle that issue.. 
 
------------------------------
+Other Ideas
+===========
+
+- Automatic linking to Qt (or PySide2) docs would be cool. Not sure if intersphinx mapping would just work.
+- Autodoc would be nice more easily maintain coverage of the API, but it has some issues with everything imported under the ``pyqtgraph`` namespace (i.e. we want users to know you can create ``pg.PlotItem`` and don't have to go through ``pg.GraphicsItems.PlotItem.PlotItem``).
+- There are currently some placeholders in the docs for pointers to working with Qt (mouse events, signals/slots, etc.). This would be nice to have fleshed out.
