@@ -24,6 +24,7 @@ It could be hugely beneficial to render screenshots of the examples in the docum
 
 It shouldn't be too much work to get something like this working with sphinx-gallery. The main issue is probably dealing with the Qt event loop.
 
+A demo: https://github.com/ixjlyons/qtgallery. The current problems are this won't work on Read the Docs unless they add xvfb to their Docker image and it probably won't ever work for 3D examples.
 
 Docstrings
 ==========
