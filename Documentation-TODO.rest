@@ -1,3 +1,9 @@
+Some Minor Tasks
+================
+
+- Fill out `Qt Crash Course <https://pyqtgraph.readthedocs.io/en/latest/qtcrashcourse.html>`_
+- Comb through and migrate any Qt4 mentions to Qt5
+
 Examples
 ========
 
