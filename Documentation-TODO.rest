@@ -1,8 +1,11 @@
-Some Minor Tasks
-================
+Some Miscellaneous Improvement Ideas
+====================================
 
 - Fill out `Qt Crash Course <https://pyqtgraph.readthedocs.io/en/latest/qtcrashcourse.html>`_
+- Fill out `internals <https://pyqtgraph.readthedocs.io/en/latest/internals.html>`_
 - Comb through and migrate any Qt4 mentions to Qt5
+- Add some more detail on `using Qt Designer <https://pyqtgraph.readthedocs.io/en/latest/how_to_use.html#embedding-pyqtgraph-as-a-sub-package-of-a-larger-project>`_ (migrate content from `here <https://github.com/ixjlyons/embed-pyqtgraph-tutorial>`_)
+- Expose and document some of the debugging tools
 
 Examples
 ========
