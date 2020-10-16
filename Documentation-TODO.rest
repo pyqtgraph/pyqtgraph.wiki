@@ -6,6 +6,9 @@ Some Miscellaneous Improvement Ideas
 - Comb through and migrate any Qt4 mentions to Qt5
 - Add some more detail on `using Qt Designer <https://pyqtgraph.readthedocs.io/en/latest/how_to_use.html#embedding-widgets-inside-pyqt-applications>`_ (migrate content from `here <https://github.com/ixjlyons/embed-pyqtgraph-tutorial>`_)
 - Expose and document some of the debugging tools
+- Automatic linking to Qt (or PySide2) docs would be cool. Not sure if intersphinx mapping would just work. See `PR #48 <https://github.com/pyqtgraph/pyqtgraph/pull/48>`_
+- Autodoc would be nice to more easily maintain coverage of the API, but it has some issues with everything imported under the ``pyqtgraph`` namespace (i.e. we want users to know you can create ``pg.PlotItem`` and don't have to go through ``pg.GraphicsItems.PlotItem.PlotItem``).
+- There are currently some placeholders in the docs for pointers to working with Qt (mouse events, signals/slots, etc.). This would be nice to have fleshed out.
 
 Examples
 ========
@@ -42,11 +45,3 @@ Doc coverage is decent, but there are quite a few classes and functions with doc
 The API reference and/or prose docs explaining the API could use some work. There are so many classes that a good, thought-out breakdown of the "types" of items and whatnot would be immensely helpful in understanding what does what. Clarity when it comes to descriptions of the upper level parent classes would probably help quite a bit here as well.
 
 Also, as noted by `#1237 <https://github.com/pyqtgraph/pyqtgraph/issues/1237>`_, it's unclear how to clearly document what parent class methods may be used and expected to do the right thing. When it comes to, say, a certain graphics item like ``TextItem``, the class hierarchy is quite deep (plus mixins!) and there are literally hundreds of methods available. We can't take on responsibility for documenting it all, but pointing out how all ``GraphicsObject`` or ``GraphicsItem`` objects are expected to behave and how they work would be a start.
-
-
-Other Ideas
-===========
-
-- Automatic linking to Qt (or PySide2) docs would be cool. Not sure if intersphinx mapping would just work.
-- Autodoc would be nice more easily maintain coverage of the API, but it has some issues with everything imported under the ``pyqtgraph`` namespace (i.e. we want users to know you can create ``pg.PlotItem`` and don't have to go through ``pg.GraphicsItems.PlotItem.PlotItem``).
-- There are currently some placeholders in the docs for pointers to working with Qt (mouse events, signals/slots, etc.). This would be nice to have fleshed out.
