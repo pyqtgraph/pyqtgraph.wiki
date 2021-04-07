@@ -25,7 +25,7 @@ Proposal
 
 It could be hugely beneficial to render screenshots of the examples in the documentation. `sphinx-gallery <https://sphinx-gallery.github.io/stable/index.html>`_ integration (or something similar) in the docs would be amazing. The idea is you have a screenshot showing what the example produces and the code rendered with inline comments, almost like a tutorial. The text of the examples is then searchable so users can discover examples that use classes/features they're interested in.
 
-It shouldn't be too much work to get something like this working with sphinx-gallery. There's a prototype here: https://github.com/ixjlyons/qtgallery. The current problems are that this won't work on Read the Docs unless they add xvfb to their Docker image and it probably won't ever work for 3D examples.
+It shouldn't be too much work to get something like this working with sphinx-gallery. There's a prototype here: https://github.com/ixjlyons/qtgallery. The current problems are that this won't work on Read the Docs unless they add xvfb to their Docker image and it probably won't ever work for 3D examples. [Update] As of 2021-04-07, there's a PR to allow projects to install apt packages in readthedocs: https://github.com/readthedocs/readthedocs.org/pull/8065
 
 Docstrings
 ==========
