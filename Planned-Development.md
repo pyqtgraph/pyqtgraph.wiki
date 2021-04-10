@@ -6,11 +6,11 @@ Near-term goals
 Features for 0.9.9
 ------------------
 
-* ScatterPlotItem performance improvements 
-* ImageItem performance improvements
+* ~ScatterPlotItem performance improvements~
+* ~ImageItem performance improvements~
 * ImageItem automatic downsampling and clipping to allow display of very-large images
-* Date/Time axis item
-* Make all scipy dependencies optional
+* ~Date/Time axis item~
+* ~Make all scipy dependencies optional~
 * Stop using dynamic import system; static imports for most of the package and a plugin system for flowcharts
 
 
@@ -63,12 +63,12 @@ Unit Tests
 
 Presently, the entire library of examples is invoked as the only testing procedure. A set of unit tests would greatly improve stability and reliability, especially to ensure no regressions in performance or core features. This is also needed to provide better coverage of less-common platforms.
 
-* tests for Linux / Windows / OSX
-* test with and without scipy.weave
+* ~tests for Linux / Windows / OSX~
+* ~test with and without scipy.weave~
 * test with and without scipy
-* test with PyQt and PySide
-* python 2.6, 2.7, 3
-* PyQt 4.8, 4.9
+* ~test with PyQt and PySide~
+* ~python 2.6, 2.7, 3~
+* ~PyQt 4.8, 4.9~
 * test frozen with py2exe and py2app
 * 32/64-bit
 
