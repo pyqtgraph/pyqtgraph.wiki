@@ -6,7 +6,7 @@ Some Miscellaneous Improvement Ideas
 - Comb through and migrate any Qt4 mentions to Qt5
 - Add some more detail on `using Qt Designer <https://pyqtgraph.readthedocs.io/en/latest/how_to_use.html#embedding-widgets-inside-pyqt-applications>`_ (migrate content from `here <https://github.com/ixjlyons/embed-pyqtgraph-tutorial>`_)
 - Expose and document some of the debugging tools
-- Automatic linking to Qt (or PySide2) docs would be cool. Not sure if intersphinx mapping would just work. See `PR #48 <https://github.com/pyqtgraph/pyqtgraph/pull/48>`_
+- Automatic linking to Qt (or PySide2) docs would be cool. Not sure if intersphinx mapping would just work. See `PR #48 <https://github.com/pyqtgraph/pyqtgraph/pull/48>`_. `extlinks <https://www.sphinx-doc.org/en/master/usage/extensions/extlinks.html>`_ could be a way to do it fairly easily
 - Autodoc would be nice to more easily maintain coverage of the API, but it has some issues with everything imported under the ``pyqtgraph`` namespace (i.e. we want users to know you can create ``pg.PlotItem`` and don't have to go through ``pg.GraphicsItems.PlotItem.PlotItem``).
 - There are currently some placeholders in the docs for pointers to working with Qt (mouse events, signals/slots, etc.). This would be nice to have fleshed out.
 
