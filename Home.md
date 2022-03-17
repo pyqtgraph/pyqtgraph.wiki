@@ -1,7 +1,7 @@
 # PyQtGraph Wiki
 
-[FAQ](wiki/Frequently-Asked-Questions) - Frequently Asked Questions
+[[FAQ|Frequently-Asked-Questions]] - Frequently Asked Questions
 
-[Road Map](wiki/Roadmap) - Features and reorganization planned for the future
+[[Road Map|Roadmap]] - Features and reorganization planned for the future
 
-[Documentation TODO](wiki/Documentation-TODO) - Work needing attention in the documentation
+[[Documentation TODO|Documentation-TODO]] - Work needing attention in the documentation
